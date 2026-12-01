@@ -1,0 +1,21 @@
+{
+    "session_properties": {
+        "session_name": "Sealighter-Trace",
+        "output_format": "stdout"
+    },
+    "user_traces": [
+        {
+            "trace_name": "ThreatIntelProcessNameFilter",
+            "provider_name": "Microsoft-Windows-Threat-Intelligence",
+            "tap_session": "0MyThreatIntelTrace",
+            "security_trace_bypass": true,
+            "filters": {
+                "any_of": {
+                    "process_name_contains": "lsass.exe",
+                    "process_name_is": "C:\\Windows\\System32\\lsass.exe",
+                    "process_name_pid_property": "TargetProcessId"
+                }
+            }
+        }
+    ]
+}

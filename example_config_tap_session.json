@@ -1,0 +1,13 @@
+{
+    "session_properties": {
+        "session_name": "Sealighter-Trace",
+        "output_format": "stdout"
+    },
+    "user_traces": [
+        {
+            "trace_name": "SecurityAuditing",
+            "provider_name": "Microsoft-Windows-Security-Auditing",
+            "tap_session": "EventLog-Security"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+  "session_properties": {
+    "session_name": "Sealighter-Trace",
+    "output_format": "file",
+    "output_filename": "sealighter_output_loaded_modules.jsonl"
+  },
+  "kernel_traces": [
+    {
+      "trace_name": "loaded_modules",
+      "provider_name": "image_load",
+      "enrich_process_name_fields": ["ProcessId"],
+      "filters": {
+        "all_of": {
+          "opcode_is": 3
+        }
+      }
+    }
+  ]
+}

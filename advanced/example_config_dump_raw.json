@@ -1,0 +1,14 @@
+{
+  "session_properties": {
+    "session_name": "Sealighter-Trace",
+    "output_format": "stdout"
+  },
+  "kernel_traces": [
+    {
+      "trace_name": "ProcessRawDump",
+      "provider_name": "process",
+      "dump_raw_event": true,
+      "enrich_process_name": true
+    }
+  ]
+}

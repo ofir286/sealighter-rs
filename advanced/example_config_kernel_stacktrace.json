@@ -1,0 +1,23 @@
+{
+  "session_properties": {
+    "session_name": "Sealighter-Trace",
+    "output_format": "stdout",
+    "symbol_resolve_process": "explorer.exe",
+    "symbol_cache_dir": "cache"
+  },
+  "kernel_traces": [
+    {
+      "trace_name": "VirtualAllocStack",
+      "provider_name": "virtual_alloc",
+      "report_stacktrace": true,
+      "report_stacktrace_opcodes": [98],
+      "resolve_symbols": true,
+      "enrich_process_name": true,
+      "filters": {
+        "all_of": {
+          "opcode_is": 98
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+    "session_properties": {
+        "session_name": "Sealighter-Trace",
+        "output_format": "stdout"
+    },
+    "user_traces": [
+        {
+            "trace_name": "ProcessCreationEnriched",
+            "provider_name": "Microsoft-Windows-Kernel-Process",
+            "keywords_any": 16,
+            "filters": {
+                "any_of": {
+                    "event_id_is": [ 1 ]
+                }
+            },
+            "enrich_process_name": true,
+            "enrich_process_command_line": true,
+            "enrich_process_name_fields": [ "ProcessID", "ParentProcessID" ],
+            "enrich_process_command_line_fields": [ "ProcessID", "ParentProcessID" ]
+        }
+    ]
+}

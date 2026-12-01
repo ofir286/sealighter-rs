@@ -1,0 +1,18 @@
+{
+    "session_properties": {
+        "session_name": "Sealighter-Trace",
+        "output_format": "stdout"
+    },
+    "kernel_traces": [
+        {
+            "trace_name": "KernelProcessCreation",
+            "provider_name": "process",
+            "filters": {
+                "any_of": {
+                    "opcode_is": [ 1 ]
+                }
+            },
+            "enrich_process_name_fields": [ "ProcessId", "ParentId" ]
+        }
+    ]
+}

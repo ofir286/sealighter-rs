@@ -1,0 +1,31 @@
+{
+  "session_properties": {
+    "session_name": "Sealighter-Trace",
+    "output_format": "file",
+    "output_filename": "sealighter_output_remote_symbols.jsonl",
+    "symbol_resolve_process": "lsass.exe",
+    "symbol_cache_dir": "cache"
+  },
+  "user_traces": [
+    {
+      "trace_name": "ThreatIntelTrace",
+      "provider_name": "Microsoft-Windows-Threat-Intelligence",
+      "tap_session": "0MyThreatIntelTrace",
+      "security_trace_bypass": true,
+      "enrich_process_name": true,
+      "enrich_process_name_fields": [
+        "CallingProcessId",
+        "TargetProcessId"
+      ],
+      "resolve_symbols": true,
+      "symbol_resolve_fields": [ "BaseAddress", "Address" ],
+      "filters": {
+        "all_of": {
+          "process_name_contains": ["lsass.exe"],
+          "process_name_pid_property": "TargetProcessId",
+          "event_id_is": 13
+        }
+      }
+    }
+  ]
+}

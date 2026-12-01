@@ -1,0 +1,27 @@
+{
+    "session_properties": {
+        "session_name": "Sealighter-Trace",
+        "output_format": "stdout"
+    },
+    "user_traces": [
+        {
+            "trace_name": "ThreadStartSymbols",
+            "provider_name": "Microsoft-Windows-Kernel-Process",
+            "keywords_any": 32,
+            "filters": {
+                "any_of": {
+                    "event_id_is": [ 3 ]
+                }
+            },
+            
+            "resolve_symbols": true,
+            "symbol_resolve_fields": [ "StartAddr", "Win32StartAddr" ],
+
+            "report_stacktrace": true,
+            "enrich_process_name": true,
+            "enrich_process_command_line": true,
+            "enrich_process_name_fields": [ "ProcessID"],
+            "enrich_process_command_line_fields": [ "ProcessID"]
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "session_properties": {
+        "session_name": "Sealighter-Trace",
+        "output_format": "stdout"
+    },
+    "user_traces": [
+        {
+            "trace_name": "ProcTrace",
+            "provider_name": "Microsoft-Windows-Kernel-Process",
+            "keywords_any": 16,
+            "level": 5,
+            "enable_ex2_keywords": [ 112 ],
+            "filters": {
+                "any_of": {
+                    "event_id_is": [ 1, 2 ]
+                },
+                "none_of": {
+                    "process_name_contains": "svchost",
+                    "process_name_is": "C:\\Windows\\System32\\notepad.exe",
+                    "process_name_pid_property": "ParentProcessId"
+                }
+            },
+            "buffers": [
+                {
+                    "event_id": 1,
+                    "max_before_buffering": 5,
+                    "properties_to_match": [ "ImageName" ]
+                }
+            ]
+        },
+        {
+            "trace_name": "DNSQueries",
+            "provider_name": "Microsoft-Windows-DNS-Client",
+            "keywords_any": 0,
+            "filters": {
+                "any_of": {
+                    "event_id_is": [ 3006, 3008, 3010 ]
+                }
+            }
+        }
+    ]
+}

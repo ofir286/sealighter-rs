@@ -1,0 +1,65 @@
+[package]
+name = "sealighter"
+version = "0.1.0"
+edition = "2021"
+description = "ETW tracing tool: JSON config to ETW sessions to filtered JSON event output (Rust rewrite of Sealighter)"
+license = "MIT"
+authors = ["Ofir Tal (ofir286)"]
+repository = "https://github.com/ofir286/sealighter-rs"
+readme = "README.md"
+keywords = ["etw", "windows", "tracing", "security", "telemetry"]
+categories = ["os::windows-apis", "development-tools::debugging"]
+publish = false
+
+[features]
+default = ["symbol-finder"]
+symbol-finder = ["dep:symbol_finder"]
+
+[dependencies]
+# ferrisetw fork (branch `sealighter-rs`); see "Credits" in README.md for the APIs this crate needs from it
+ferrisetw = { git = "https://github.com/ofir286/ferrisetw", branch = "sealighter-rs", features = [
+    "time_rs",
+    "serde",
+] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# JSON Schema derived from the config structs (`--help config`, `--config-schema`, `--new-config`)
+schemars = "1"
+# Terminal prompts for `--new-config` (no editor/password features needed)
+console = { version = "0.16", default-features = false, features = ["std"] }
+dialoguer = { version = "0.12", default-features = false }
+uuid = { version = "1", features = ["v4", "serde"] }
+ctrlc = "3"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+parking_lot = "0.12"
+hex = "0.4"
+time = { version = "0.3", features = ["formatting"] }
+symbol_finder = { git = "https://github.com/ofir286/symbol_finder", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Etw",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_SystemServices",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Memory",
+    "Win32_System_LibraryLoader",
+    "Win32_Storage_FileSystem",
+] }
+windows-core = "0.61"
+
+[profile.release]
+opt-level = 3
+lto = true

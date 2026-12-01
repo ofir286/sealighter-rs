@@ -1,0 +1,51 @@
+{
+  "session_properties": {
+    "session_name": "Sealighter-Trace",
+    "output_format": "stdout"
+  },
+  "user_traces": [
+    {
+      "trace_name": "FileIoFiltered",
+      "provider_name": "Microsoft-Windows-Kernel-File",
+      "keywords_any": 4095,
+      "level": 4,
+      "filters": {
+        "all_of": {
+          "property_icontains": { "name": "FileName", "value": "\\Users\\", "type": "string" },
+          "max_events_total": 500
+        },
+        "none_of": {
+          "process_name_contains": ["svchost.exe", "SearchHost.exe"]
+        }
+      }
+    },
+    {
+      "trace_name": "DnsClientBurst",
+      "provider_name": "Microsoft-Windows-DNS-Client",
+      "keywords_any": 9223372036854775808,
+      "filters": {
+        "all_of": {
+          "event_id_is": [3006, 3020],
+          "any_field_contains": "microsoft.com"
+        },
+        "any_of": {
+          "max_events_id": [
+            { "id_is": 3006, "max_events": 50 },
+            { "id_is": 3020, "max_events": 50 }
+          ]
+        }
+      }
+    },
+    {
+      "trace_name": "KernelProcessVersioned",
+      "provider_name": "Microsoft-Windows-Kernel-Process",
+      "keywords_any": 16,
+      "filters": {
+        "all_of": {
+          "version_is": 2,
+          "property_is": { "name": "ExitCode", "value": 0, "type": "uint32" }
+        }
+      }
+    }
+  ]
+}

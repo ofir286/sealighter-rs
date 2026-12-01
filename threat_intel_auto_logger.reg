@@ -1,0 +1,26 @@
+Windows Registry Editor Version 5.00
+
+; AutoLogger for Microsoft-Windows-Threat-Intelligence.
+; The kernel enables this provider at boot (EtwpEnableAutoLoggerProvider), which
+; is what sets the SecurityTrace flag. Import as Administrator, then reboot.
+; Sealighter attaches afterwards with security_trace_bypass.
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger\0MyThreatIntelTrace]
+"Age"=dword:00000001
+"BufferSize"=dword:00000040
+"ClockType"=dword:00000001
+"FlushTimer"=dword:00000001
+"GUID"="{7F6E5C2A-1B9D-4E3A-8C61-2F4B8A91D7C8}"
+"LogFileMode"=dword:00000100
+"MaximumBuffers"=dword:00000010
+"MinimumBuffers"=dword:00000000
+"Start"=dword:00000001
+"Status"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger\0MyThreatIntelTrace\{f4e1897c-bb5d-5668-f1d8-040f4d8dd344}]
+"Enabled"=dword:00000001
+"EnableLevel"=dword:00000004
+; EVENT_ENABLE_PROPERTY_STACK_TRACE. Applied only when the AutoLogger starts.
+"EnableProperty"=dword:00000004
+"MatchAnyKeyword"=hex(b):ff,ff,ff,ff,ff,05,00,00
+"Status"=dword:00000000
