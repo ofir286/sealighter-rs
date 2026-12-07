@@ -3,6 +3,7 @@
 Rust rewrite of [Sealighter](https://github.com/pathtofile/Sealighter) for ETW research. A JSON config describes ETW sessions and providers; sealighter parses each event to JSON, filters it, and writes it to stdout or a file.
 
 Walkthrough article: https://ofir286.github.io/posts/sealighter-rs-intro/
+Background on rundown events: https://ofir286.github.io/posts/rundown-events/
 
 > **Disclosure:** this project, including this README, is written entirely by AI. I designed the features and behaviour, and tested the results. Treat the documentation as a good reference, but if something looks off, trust the tool's actual behaviour and please open an issue. For a human-written overview of what matters, see the [walkthrough article](https://ofir286.github.io/posts/sealighter-rs-intro/).
 
