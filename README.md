@@ -5,6 +5,8 @@ Rust rewrite of [Sealighter](https://github.com/pathtofile/Sealighter) for ETW r
 Walkthrough article: https://ofir286.github.io/posts/sealighter-rs-intro/
 Background on rundown events: https://ofir286.github.io/posts/rundown-events/
 
+Prebuilt Windows x64 binary (statically linked, unsigned): [Releases](https://github.com/ofir286/sealighter-rs/releases/latest). Verify it against the published SHA-256.
+
 > **Disclosure:** this project, including this README, is written entirely by AI. I designed the features and behaviour, and tested the results. Treat the documentation as a good reference, but if something looks off, trust the tool's actual behaviour and please open an issue. For a human-written overview of what matters, see the [walkthrough article](https://ofir286.github.io/posts/sealighter-rs-intro/).
 
 Documentation map: [Requirements](#requirements) · [Build](#build) · [Run](#run) · [Config Overview](#config-overview) · [Filters](#filters) · [Output Shape](#output-shape) · [Process Identity Enrichment](#process-identity-enrichment) · [Tapped Sessions](#tapped-sessions) · [SecurityTrace Bypass](#securitytrace-bypass-threat-intelligence-provider) · [Token Group Decoding](#token-group-decoding) · [Symbol Resolution](#symbol-resolution) · [Kernel Traces](#kernel-traces) · [Provider State Rundown](#provider-state-rundown-capture_state) · [Buffering](#buffering) · [Logging](#logging) · [Discovering config fields](#discovering-config-fields) · [Interactive config wizard](#interactive-config-wizard) · [Examples](#examples) · [Differences from the original Sealighter](#differences-from-the-original-sealighter) · [Credits](#credits) · [License](#license)
