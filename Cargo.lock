@@ -364,7 +364,7 @@ checksum = "4443176a9f2c162692bd3d352d745ef9413eec5782a80d8fd6f8a1ac692a07f7"
 [[package]]
 name = "ferrisetw"
 version = "1.2.0"
-source = "git+https://github.com/ofir286/ferrisetw?branch=sealighter-rs#128c934636c0e2486960e1bd59e3ee6ca7770e5a"
+source = "git+https://github.com/ofir286/ferrisetw?branch=sealighter-rs#13a9abe74905cdd2117096a92706a9f31bc4be8d"
 dependencies = [
  "bitflags 1.3.2",
  "log",
